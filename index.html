@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ITC 505 — Exam Question Bank (Modules 2–8)</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2340;
+    --gold: #f5a623;
+    --gold-light: #fde68a;
+    --cream: #faf7f2;
+    --slate: #2e3b55;
+    --mint: #e8f4f0;
+    --red: #e05252;
+    --green: #3cb87a;
+    --code-bg: #0f1623;
+    --border: rgba(245,166,35,0.2);
+    --text: #1a2340;
+    --muted: #6b7a99;
+    --tag-css: #3b82f6;
+    --tag-js: #f59e0b;
+    --tag-html: #ef4444;
+    --tag-cyber: #8b5cf6;
+    --tag-server: #10b981;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--navy);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+
+  .logo span {
+    color: var(--gold);
+  }
+
+  .score-badge {
+    background: rgba(245,166,35,0.15);
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--gold);
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #2e3b55 100%);
+    padding: 60px 32px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(245,166,35,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: rgba(245,166,35,0.15);
+    border: 1px solid rgba(245,166,35,0.4);
+    border-radius: 20px;
+    padding: 5px 16px;
+    font-size: 0.75rem;
+    font-family: 'DM Mono', monospace;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 14px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  .hero p {
+    color: rgba(255,255,255,0.65);
+    font-size: 1rem;
+    max-width: 560px;
+    margin: 0 auto 28px;
+    line-height: 1.6;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat .num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--gold);
+  }
+
+  .hero-stat .lbl {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* FILTER BAR */
+  .filter-bar {
+    max-width: 1100px;
+    margin: 36px auto 0;
+    padding: 0 32px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .filter-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-right: 4px;
+  }
+
+  .filter-btn {
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1.5px solid #ddd;
+    background: #fff;
+    font-size: 0.8rem;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .filter-btn:hover { border-color: var(--navy); color: var(--navy); }
+  .filter-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .filter-btn.tag-css.active { background: var(--tag-css); border-color: var(--tag-css); }
+  .filter-btn.tag-js.active { background: var(--tag-js); border-color: var(--tag-js); }
+  .filter-btn.tag-html.active { background: var(--tag-html); border-color: var(--tag-html); }
+  .filter-btn.tag-cyber.active { background: var(--tag-cyber); border-color: var(--tag-cyber); }
+  .filter-btn.tag-server.active { background: var(--tag-server); border-color: var(--tag-server); }
+
+  /* MAIN */
+  main {
+    max-width: 1100px;
+    margin: 32px auto 60px;
+    padding: 0 32px;
+  }
+
+  /* QUESTION CARD */
+  .question-card {
+    background: #fff;
+    border: 1.5px solid #e8eaf0;
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 24px;
+    transition: box-shadow 0.2s, border-color 0.2s;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  .question-card:hover {
+    box-shadow: 0 8px 32px rgba(26,35,64,0.08);
+    border-color: var(--border);
+  }
+
+  .question-card.hidden { display: none; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Card header */
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .q-number {
+    background: var(--navy);
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    min-width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .card-meta {
+    flex: 1;
+  }
+
+  .card-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .tag {
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .tag-css { background: #dbeafe; color: #1d4ed8; }
+  .tag-js { background: #fef3c7; color: #b45309; }
+  .tag-html { background: #fee2e2; color: #b91c1c; }
+  .tag-cyber { background: #ede9fe; color: #6d28d9; }
+  .tag-server { background: #d1fae5; color: #065f46; }
+  .tag-type { background: var(--navy); color: #fff; }
+
+  .q-type-label {
+    font-size: 0.72rem;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .q-module {
+    font-size: 0.72rem;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Question text */
+  .q-text {
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.55;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+
+  /* Code block */
+  .code-block {
+    background: var(--code-bg);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin: 16px 0;
+    overflow-x: auto;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .code-block pre {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    line-height: 1.65;
+    color: #e2e8f0;
+    white-space: pre;
+  }
+
+  .code-block .kw { color: #7dd3fc; } /* keywords */
+  .code-block .str { color: #86efac; } /* strings */
+  .code-block .fn { color: #fde68a; } /* functions */
+  .code-block .cm { color: #64748b; font-style: italic; } /* comments */
+  .code-block .sel { color: #c084fc; } /* selectors */
+  .code-block .val { color: #fb923c; } /* values */
+  .code-block .prop { color: #7dd3fc; } /* properties */
+
+  /* Multiple choice options */
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1.5px solid #e8eaf0;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: #fff;
+  }
+
+  .option:hover { border-color: #c7d2fe; background: #f5f7ff; }
+
+  .option.selected { border-color: var(--navy); background: #f0f4ff; }
+  .option.correct { border-color: var(--green); background: #f0fdf4; }
+  .option.incorrect { border-color: var(--red); background: #fff5f5; }
+
+  .option-letter {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .option.selected .option-letter { background: var(--navy); color: #fff; }
+  .option.correct .option-letter { background: var(--green); color: #fff; }
+  .option.incorrect .option-letter { background: var(--red); color: #fff; }
+
+  .option-text {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    padding-top: 3px;
+  }
+
+  /* Fill in blank */
+  .fill-input {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px 16px;
+    border: 1.5px solid #e8eaf0;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-family: 'DM Mono', monospace;
+    outline: none;
+    transition: border-color 0.2s;
+    margin-bottom: 14px;
+    background: #fafbfd;
+  }
+
+  .fill-input:focus { border-color: var(--navy); background: #fff; }
+  .fill-input.correct-ans { border-color: var(--green); background: #f0fdf4; }
+  .fill-input.wrong-ans { border-color: var(--red); background: #fff5f5; }
+
+  /* True/False */
+  .tf-options {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .tf-btn {
+    padding: 10px 28px;
+    border-radius: 10px;
+    border: 1.5px solid #e8eaf0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: 'Syne', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: #fff;
+    color: var(--muted);
+  }
+
+  .tf-btn:hover { border-color: var(--navy); color: var(--navy); }
+  .tf-btn.selected { border-color: var(--navy); background: var(--navy); color: #fff; }
+  .tf-btn.correct { border-color: var(--green); background: var(--green); color: #fff; }
+  .tf-btn.incorrect { border-color: var(--red); background: var(--red); color: #fff; }
+
+  /* Check button */
+  .check-btn {
+    padding: 10px 24px;
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    font-family: 'Syne', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+
+  .check-btn:hover { background: var(--slate); transform: translateY(-1px); }
+  .check-btn:disabled { background: #c5cad8; cursor: not-allowed; transform: none; }
+
+  /* Explanation */
+  .explanation {
+    display: none;
+    margin-top: 18px;
+    padding: 16px 20px;
+    background: #f8f9fe;
+    border-left: 3px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: #374151;
+  }
+
+  .explanation.show { display: block; animation: fadeIn 0.3s ease; }
+
+  @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+
+  .explanation strong {
+    display: block;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--navy);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .result-icon { margin-right: 6px; font-size: 1rem; }
+
+  /* Section divider */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 36px 0 24px;
+  }
+
+  .section-divider h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  .section-divider .line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, #e8eaf0, transparent);
+  }
+
+  /* Score panel */
+  .score-panel {
+    background: var(--navy);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .score-panel .score-info h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.8rem;
+    color: var(--gold);
+  }
+
+  .score-panel .score-info p {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.85rem;
+    margin-top: 4px;
+  }
+
+  .reset-btn {
+    padding: 10px 22px;
+    background: transparent;
+    color: var(--gold);
+    border: 1.5px solid var(--gold);
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-family: 'Syne', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .reset-btn:hover { background: rgba(245,166,35,0.1); }
+
+  /* Ordering question */
+  .order-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .order-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1.5px solid #e8eaf0;
+    background: #fff;
+    cursor: grab;
+    transition: all 0.2s;
+    user-select: none;
+  }
+
+  .order-item:hover { border-color: #c7d2fe; background: #f5f7ff; }
+  .order-item.dragging { opacity: 0.5; border-style: dashed; }
+
+  .drag-handle {
+    color: #d1d5db;
+    font-size: 1rem;
+    cursor: grab;
+  }
+
+  .order-item-text { font-size: 0.9rem; }
+
+  /* Match question */
+  .match-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .match-col h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .match-item {
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1.5px solid #e8eaf0;
+    font-size: 0.88rem;
+    margin-bottom: 8px;
+    background: #fff;
+  }
+
+  .match-select {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1.5px solid #e8eaf0;
+    font-size: 0.88rem;
+    margin-bottom: 8px;
+    background: #fff;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .match-select:focus { border-color: var(--navy); }
+  .match-select.correct-ans { border-color: var(--green); background: #f0fdf4; }
+  .match-select.wrong-ans { border-color: var(--red); background: #fff5f5; }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    .header-inner { padding: 14px 20px; }
+    .hero { padding: 40px 20px 36px; }
+    main { padding: 0 20px; }
+    .filter-bar { padding: 0 20px; }
+    .question-card { padding: 20px; }
+    .match-container { grid-template-columns: 1fr; }
+    .hero-stats { gap: 20px; }
+    .score-panel { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">ITC <span>505</span> — Question Bank</div>
+    <div class="score-badge" id="live-score">Score: 0 / 0</div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-tag">ITC 505 · Web Technologies · NAU</div>
+  <h1>Exam <em>Question</em> Bank</h1>
+  <p>Practice questions drawn from Web Basics and Modules 2–8. Select an answer and check your understanding before the real exam.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">30</div><div class="lbl">Questions</div></div>
+    <div class="hero-stat"><div class="num">7</div><div class="lbl">Modules</div></div>
+    <div class="hero-stat"><div class="num">5</div><div class="lbl">Topics</div></div>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <span class="filter-label">Filter:</span>
+  <button class="filter-btn active" data-filter="all">All</button>
+  <button class="filter-btn tag-css" data-filter="css">CSS</button>
+  <button class="filter-btn tag-js" data-filter="js">JavaScript</button>
+  <button class="filter-btn tag-html" data-filter="html">HTML</button>
+  <button class="filter-btn tag-cyber" data-filter="cyber">Cybersecurity</button>
+  <button class="filter-btn tag-server" data-filter="server">Server-side</button>
+</div>
+
+<main>
+
+  <!-- Score Panel -->
+  <div class="score-panel" style="margin-top:32px;">
+    <div class="score-info">
+      <h3 id="score-display">0 / 0</h3>
+      <p>answered correctly — keep going!</p>
+    </div>
+    <button class="reset-btn" onclick="resetAll()">↺ Reset All</button>
+  </div>
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- WEB TECHNOLOGY BASICS                      -->
+  <!-- ════════════════════════════════════════════ -->
+
+  <!-- SECTION: Web Technology Basics -->
+  <div class="section-divider">
+    <h2>Basics of Web Technology</h2>
+    <div class="line"></div>
+  </div>
+
+  <!-- WB-Q1: MCQ - Client vs Server -->
+  <div class="question-card" data-topics="html server">
+    <div class="card-header">
+      <div class="q-number">01</div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag tag-server">Server-side</span>
+          <span class="tag tag-type">Multiple Choice</span>
+        </div>
+        <div class="q-module">Web Basics — Client-Server Model</div>
+      </div>
+    </div>
+    <div class="q-text">When you type <code style="background:#f1f5f9;padding:2px 6px;border-radius:4px;font-family:'DM Mono',monospace;font-size:0.9em;">https://www.nau.edu</code> into your browser and press Enter, which of the following best describes what happens?</div>
+    <div class="options" id="wb1-opts">
+      <div class="option" onclick="selectOption('wb1', this, 'A')">
+        <div class="option-letter">A</div>
+        <div class="option-text">The browser directly opens a file stored on your computer's hard drive</div>
+      </div>
+      <div class="option" onclick="selectOption('wb1', this, 'B')">
+        <div class="option-letter">B</div>
+        <div class="option-text">The browser (client) sends an HTTP request to NAU's web server, which responds by sending back HTML, CSS, and other files</div>
+      </div>
+      <div class="option" onclick="selectOption('wb1', this, 'C')">
+        <div class="option-letter">C</div>
+        <div class="option-text">The browser contacts another browser on a peer-to-peer network to retrieve the page</div>
+      </div>
+      <div class="option" onclick="selectOption('wb1', this, 'D')">
+        <div class="option-letter">D</div>
+        <div class="option-text">The DNS server sends the completed HTML page directly to your browser</div>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkMC('wb1', 'B')" id="wb1-btn">Check Answer</button>
+    <div class="explanation" id="wb1-exp">
+      <strong>✅ Correct Answer: B — Client sends HTTP request, server responds</strong>
+      The web operates on a <em>client-server model</em>. Your browser is the <strong>client</strong> — it sends an HTTP (or HTTPS) request to the web <strong>server</strong> hosting nau.edu. The server processes the request and sends back resources (HTML, CSS, images, JavaScript). The browser then renders those resources into the page you see. DNS plays a supporting role by translating the domain name into an IP address, but it doesn't deliver the page content itself.
+    </div>
+  </div>
+
+  <!-- WB-Q2: True/False - HTML CSS JS Roles -->
+  <div class="question-card" data-topics="html css js">
+    <div class="card-header">
+      <div class="q-number">02</div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag tag-html">HTML</span>
+          <span class="tag tag-css">CSS</span>
+          <span class="tag tag-js">JavaScript</span>
+          <span class="tag tag-type">True / False</span>
+        </div>
+        <div class="q-module">Web Basics — Front-End Technologies</div>
+      </div>
+    </div>
+    <div class="q-text"><strong>True or False:</strong> HTML defines the <em>structure</em> of a web page, CSS controls the <em>visual presentation</em>, and JavaScript handles <em>interactivity and behavior</em> — and all three can work together on the same page simultaneously.</div>
+    <div class="tf-options">
+      <button class="tf-btn" onclick="selectTF('wb2', this, 'T')">True</button>
+      <button class="tf-btn" onclick="selectTF('wb2', this, 'F')">False</button>
+    </div>
+    <button class="check-btn" onclick="checkTF('wb2', 'T')" id="wb2-btn">Check Answer</button>
+    <div class="explanation" id="wb2-exp">
+      <strong>✅ Correct Answer: TRUE</strong>
+      The ITC 505 course is built around exactly this three-layer model of web development. <strong>HTML</strong> provides the semantic structure (headings, paragraphs, links, forms). <strong>CSS</strong> styles how that structure looks (colors, fonts, layout). <strong>JavaScript</strong> makes pages dynamic and interactive (responding to clicks, fetching data, updating content without reloading). These three technologies are the core front-end stack and work together on virtually every modern website.
+    </div>
+  </div>
+
+  <!-- WB-Q3: MCQ - URL Components -->
+  <div class="question-card" data-topics="server html">
+    <div class="card-header">
+      <div class="q-number">03</div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag tag-server">Server-side</span>
+          <span class="tag tag-type">Multiple Choice</span>
+        </div>
+        <div class="q-module">Web Basics — URLs &amp; Protocols</div>
+      </div>
+    </div>
+    <div class="q-text">Break down the URL below. Which part is the <strong>protocol</strong>?</div>
+    <div class="code-block">
+<pre><span class="val">https</span>://<span class="str">www.example.com</span>/<span class="fn">courses</span>/<span class="kw">itc505</span></pre>
+    </div>
+    <div class="options" id="wb3-opts">
+      <div class="option" onclick="selectOption('wb3', this, 'A')">
+        <div class="option-letter">A</div>
+        <div class="option-text"><code>www.example.com</code> — the domain name</div>
+      </div>
+      <div class="option" onclick="selectOption('wb3', this, 'B')">
+        <div class="option-letter">B</div>
+        <div class="option-text"><code>/courses/itc505</code> — the file path on the server</div>
+      </div>
+      <div class="option" onclick="selectOption('wb3', this, 'C')">
+        <div class="option-letter">C</div>
+        <div class="option-text"><code>https</code> — the communication protocol used to transfer data</div>
+      </div>
+      <div class="option" onclick="selectOption('wb3', this, 'D')">
+        <div class="option-letter">D</div>
+        <div class="option-text"><code>itc505</code> — the resource identifier</div>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkMC('wb3', 'C')" id="wb3-btn">Check Answer</button>
+    <div class="explanation" id="wb3-exp">
+      <strong>✅ Correct Answer: C — https (the protocol)</strong>
+      A URL (Uniform Resource Locator) has distinct components: <strong>Protocol</strong> (<code>https://</code>) — defines how data is transferred; <strong>Domain</strong> (<code>www.example.com</code>) — identifies the server; <strong>Path</strong> (<code>/courses/itc505</code>) — locates the specific resource on that server. HTTPS is the secure version of HTTP, encrypting data in transit using TLS/SSL. Understanding URL structure is foundational for both web development and cybersecurity.
+    </div>
+  </div>
+
+  <!-- WB-Q4: MCQ - Front-end vs Back-end -->
+  <div class="question-card" data-topics="server js html">
+    <div class="card-header">
+      <div class="q-number">04</div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag tag-server">Server-side</span>
+          <span class="tag tag-type">Multiple Choice</span>
+        </div>
+        <div class="q-module">Web Basics — Front-end vs Back-end</div>
+      </div>
+    </div>
+    <div class="q-text">Which of the following is a <strong>back-end</strong> technology — meaning it runs on the <em>server</em> rather than in the user's browser?</div>
+    <div class="options" id="wb4-opts">
+      <div class="option" onclick="selectOption('wb4', this, 'A')">
+        <div class="option-letter">A</div>
+        <div class="option-text">CSS — for styling the visual layout of a page</div>
+      </div>
+      <div class="option" onclick="selectOption('wb4', this, 'B')">
+        <div class="option-letter">B</div>
+        <div class="option-text">HTML — for structuring page content</div>
+      </div>
+      <div class="option" onclick="selectOption('wb4', this, 'C')">
+        <div class="option-letter">C</div>
+        <div class="option-text">JavaScript running in the browser — for adding interactivity</div>
+      </div>
+      <div class="option" onclick="selectOption('wb4', this, 'D')">
+        <div class="option-letter">D</div>
+        <div class="option-text">PHP running on the server — for processing data and generating dynamic HTML</div>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkMC('wb4', 'D')" id="wb4-btn">Check Answer</button>
+    <div class="explanation" id="wb4-exp">
+      <strong>✅ Correct Answer: D — PHP (server-side)</strong>
+      ITC 505 is structured around three layers: <strong>Front-end</strong> (HTML, CSS, client-side JavaScript) runs in the user's browser; <strong>Back-end</strong> (PHP, Python, Node.js, databases) runs on the server. PHP is a classic server-side language that processes requests, queries databases, and generates HTML before sending it to the browser. The user never sees PHP code — only the resulting HTML. This distinction is core to understanding the full web development stack covered in the course.
+    </div>
+  </div>
+
+  <!-- WB-Q5: True/False - Browsers and Rendering -->
+  <div class="question-card" data-topics="html css">
+    <div class="card-header">
+      <div class="q-number">05</div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag tag-html">HTML</span>
+          <span class="tag tag-css">CSS</span>
+          <span class="tag tag-type">True / False</span>
+        </div>
+        <div class="q-module">Web Basics — Browser Rendering</div>
+      </div>
+    </div>
+    <div class="q-text"><strong>True or False:</strong> Because all major web browsers (Chrome, Firefox, Safari, Edge) fully agree on how to render every CSS property, a web page will always look <em>identical</em> across all browsers with no differences.</div>
+    <div class="tf-options">
+      <button class="tf-btn" onclick="selectTF('wb5', this, 'T')">True</button>
+      <button class="tf-btn" onclick="selectTF('wb5', this, 'F')">False</button>
+    </div>
+    <button class="check-btn" onclick="checkTF('wb5', 'F')" id="wb5-btn">Check Answer</button>
+    <div class="explanation" id="wb5-exp">
+      <strong>✅ Correct Answer: FALSE</strong>
+      Different browsers use different rendering engines (Chrome uses Blink, Firefox uses Gecko, Safari uses WebKit) and may implement CSS properties differently or support newer features at different times. This is why cross-browser compatibility testing is essential in web development. The course covers writing CSS "with attention to platform diversity" (CLO 3) precisely because browser differences are a real-world concern. CSS frameworks and vendor prefixes (like <code>-webkit-</code>) exist partly to address these inconsistencies.
+    </div>
+  </div>
+
+  <!-- WB-Q6: MCQ - Role of DNS -->
+  <div class="question-card" data-topics="server">
+    <div class="card-header">
+      <div class="q-number">06</div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag tag-server">Server-side</span>
+          <span class="tag tag-type">Multiple Choice</span>
+        </div>
+        <div class="q-module">Web Basics — DNS &amp; Domain Names</div>
+      </div>
+    </div>
+    <div class="q-text">What is the primary role of <strong>DNS (Domain Name System)</strong> in web communication?</div>
+    <div class="options" id="wb6-opts">
+      <div class="option" onclick="selectOption('wb6', this, 'A')">
+        <div class="option-letter">A</div>
+        <div class="option-text">To encrypt web traffic between the browser and server</div>
+      </div>
+      <div class="option" onclick="selectOption('wb6', this, 'B')">
+        <div class="option-letter">B</div>
+        <div class="option-text">To translate human-readable domain names (like <code>nau.edu</code>) into IP addresses computers use to route traffic</div>
+      </div>
+      <div class="option" onclick="selectOption('wb6', this, 'C')">
+        <div class="option-letter">C</div>
+        <div class="option-text">To store and deliver web page files to browsers on request</div>
+      </div>
+      <div class="option" onclick="selectOption('wb6', this, 'D')">
+        <div class="option-letter">D</div>
+        <div class="option-text">To scan websites for malware before users visit them</div>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkMC('wb6', 'B')" id="wb6-btn">Check Answer</button>
+    <div class="explanation" id="wb6-exp">
+      <strong>✅ Correct Answer: B — DNS translates domain names to IP addresses</strong>
+      DNS is often called the "phone book of the internet." Computers communicate using numeric IP addresses (like <code>192.168.1.1</code>), but humans use memorable domain names (like <code>nau.edu</code>). When you type a URL, your browser first queries a DNS server to resolve the domain name to an IP address, then uses that IP to connect to the correct web server. Without DNS, users would need to memorize IP addresses to visit any website.
+    </div>
+  </div>
+
+  <!-- WB-Q7: Fill in Blank - HTTP Method -->
+  <div class="question-card" data-topics="server html">
+    <div class="card-header">
+      <div class="q-number">07</div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag tag-server">Server-side</span>
+          <span class="tag tag-html">HTML</span>
+          <span class="tag tag-type">Fill in the Blank</span>
+        </div>
+        <div class="q-module">Web Basics — HTTP Methods</div>
+      </div>
+    </div>
+    <div class="q-text">In the HTML form below, the <code>method</code> attribute determines how form data is sent. For submitting sensitive data like passwords, which HTTP method should be used? Type the method name:</div>
+    <div class="code-block">
+<pre><span class="kw">&lt;form</span> <span class="prop">action</span>=<span class="str">"/login"</span> <span class="prop">method</span>=<span class="str">"________"</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;input</span> <span class="prop">type</span>=<span class="str">"password"</span> <span class="prop">name</span>=<span class="str">"pwd"</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;button</span> <span class="prop">type</span>=<span class="str">"submit"</span><span class="kw">&gt;</span>Login<span class="kw">&lt;/button&gt;</span>
+<span class="kw">&lt;/form&gt;</span></pre>
+    </div>
+    <input type="text" class="fill-input" id="wb7-input" placeholder="Type GET or POST..." />
+    <br>
+    <button class="check-btn" onclick="checkFill('wb7', 'post')" id="wb7-btn">Check Answer</button>
+    <div class="explanation" id="wb7-exp">
+      <strong>✅ Correct Answer: "POST"</strong>
+      HTTP has two main form submission methods. <strong>GET</strong> appends form data to the URL as query parameters (e.g., <code>/search?q=hello</code>) — this is visible, bookmarkable, and appropriate for searches. <strong>POST</strong> sends data in the request body, keeping it out of the URL — essential for sensitive information like passwords, credit cards, or any data that modifies server state. Using GET for passwords would expose them in browser history and server logs, which is a serious security vulnerability.
+    </div>
+  </div>
+
+  <!-- WB-Q8: MCQ - Web Standards Bodies -->
+  <div class="question-card" data-topics="html css">
+    <div class="card-header">
+      <div class="q-number">08</div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag tag-html">HTML</span>
+          <span class="tag tag-css">CSS</span>
+          <span class="tag tag-type">Multiple Choice</span>
+        </div>
+        <div class="q-module">Web Basics — Web Standards &amp; HTML History</div>
+      </div>
+    </div>
+    <div class="q-text">HTML was originally created by <strong>Tim Berners-Lee</strong> in 1991. Which organization is currently responsible for maintaining the HTML "Living Standard" — the continuously updated specification that modern browsers implement?</div>
+    <div class="options" id="wb8-opts">
+      <div class="option" onclick="selectOption('wb8', this, 'A')">
+        <div class="option-letter">A</div>
+        <div class="option-text">Microsoft — as the creator of the most widely used browser historically</div>
+      </div>
+      <div class="option" onclick="selectOption('wb8', this, 'B')">
+        <div class="option-letter">B</div>
+        <div class="option-text">Google — as the developer of Chrome, the most popular browser</div>
+      </div>
+      <div class="option" onclick="selectOption('wb8', this, 'C')">
+        <div class="option-letter">C</div>
+        <div class="option-text">WHATWG (Web Hypertext Application Technology Working Group) — a community of browser vendors maintaining the Living Standard</div>
+      </div>
+      <div class="option" onclick="selectOption('wb8', this, 'D')">
+        <div class="option-letter">D</div>
+        <div class="option-text">ISO (International Organization for Standardization) — as the global standards body</div>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkMC('wb8', 'C')" id="wb8-btn">Check Answer</button>
+    <div class="explanation" id="wb8-exp">
+      <strong>✅ Correct Answer: C — WHATWG</strong>
+      Module 2's HTML history slide outlined the evolution: HTML was born in 1991, HTML 2.0 in 1995, versions 3.2 and 4.0 in 1997, HTML 4.01 in 1999, XHTML at the turn of the millennium, and HTML5 in 2008. The slide concluded with <em>"Future: The 'Living Standard' concept"</em> — WHATWG (supported by Apple, Google, Mozilla, and Microsoft) now maintains HTML as a continuously evolving Living Standard rather than issuing fixed version numbers. The W3C also plays a role in web standards but WHATWG maintains the primary HTML specification.
+    </div>
+  </div>
+
+  <!-- WB-Q9: MCQ - Responsive Web Design concept -->
+  <div class="question-card" data-topics="css html">
+    <div class="card-header">
+      <div class="q-number">09</div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag tag-css">CSS</span>
+          <span class="tag tag-html">HTML</span>
+          <span class="tag tag-type">Multiple Choice</span>
+        </div>
+        <div class="q-module">Web Basics — Responsive Web Design</div>
+      </div>
+    </div>
+    <div class="q-text">A website looks great on a desktop monitor but is broken and unreadable on a smartphone. Which concept and technology combination is the <strong>primary solution</strong> to make it adapt gracefully to different screen sizes?</div>
+    <div class="options" id="wb9-opts">
+      <div class="option" onclick="selectOption('wb9', this, 'A')">
+        <div class="option-letter">A</div>
+        <div class="option-text">Build a completely separate website at <code>m.example.com</code> for mobile users</div>
+      </div>
+      <div class="option" onclick="selectOption('wb9', this, 'B')">
+        <div class="option-letter">B</div>
+        <div class="option-text">Use fixed pixel widths on all elements so the layout stays consistent</div>
+      </div>
+      <div class="option" onclick="selectOption('wb9', this, 'C')">
+        <div class="option-letter">C</div>
+        <div class="option-text">Responsive Web Design using CSS media queries and relative units to adapt the layout to the viewport</div>
+      </div>
+      <div class="option" onclick="selectOption('wb9', this, 'D')">
+        <div class="option-letter">D</div>
+        <div class="option-text">Add a JavaScript alert telling mobile users to visit on a desktop computer</div>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkMC('wb9', 'C')" id="wb9-btn">Check Answer</button>
+    <div class="explanation" id="wb9-exp">
+      <strong>✅ Correct Answer: C — Responsive Web Design with CSS media queries</strong>
+      Responsive Web Design (RWD) is the practice of building websites that work well on any device — desktop, tablet, or phone. The key tools are: <strong>CSS media queries</strong> (which apply different styles based on screen width, orientation, or resolution), <strong>relative units</strong> like <code>%</code>, <code>vw</code>, <code>rem</code> (which scale fluidly), and <strong>flexible grid layouts</strong> using Flexbox or CSS Grid. This was covered across Modules 3–5. Maintaining a separate mobile site (option A) is an outdated approach that creates maintenance overhead.
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!-- MODULES 2–4 QUESTIONS                 -->
+  <!-- ═══════════════════════════════════════ -->
+
+  <!-- SECTION: HTML Fundamentals (Module 2) -->
+  <div class="section-divider">
+    <h2>HTML Fundamentals (Module 2)</h2>
+    <div class="line"></div>
+  </div>
+
+  <!-- M2-Q1: Multiple Choice - HTML Foundational Structure -->
+  <div class="question-card" data-topics="html">
+    <div class="card-header">
+      <div class="q-number">10</div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag tag-html">HTML</span>
+          <span class="tag tag-type">Multiple Choice</span>
+        </div>
+        <div class="q-module">Module 2 — Foundational Structure</div>
+      </div>
+    </div>
+    <div class="q-text">Every valid HTML5 page requires a specific foundational structure. Examine the skeleton below — which line is <strong>missing</strong> that tells the browser this is an HTML5 document?</div>
+    <div class="code-block">
+<pre><span class="cm">&lt;!-- ??? something is missing on the first line --&gt;</span>
+<span class="kw">&lt;html&gt;</span>
+  <span class="kw">&lt;head&gt;</span>
+    <span class="kw">&lt;title&gt;</span>My Page<span class="kw">&lt;/title&gt;</span>
+  <span class="kw">&lt;/head&gt;</span>
+  <span class="kw">&lt;body&gt;</span>
+    <span class="kw">&lt;h1&gt;</span>Hello World<span class="kw">&lt;/h1&gt;</span>
+  <span class="kw">&lt;/body&gt;</span>
+<span class="kw">&lt;/html&gt;</span></pre>
+    </div>
+    <div class="options" id="m2q1-opts">
+      <div class="option" onclick="selectOption('m2q1', this, 'A')">
+        <div class="option-letter">A</div>
+        <div class="option-text"><code>&lt;!-- HTML5 --&gt;</code> — a comment declaring the HTML version</div>
+      </div>
+      <div class="option" onclick="selectOption('m2q1', this, 'B')">
+        <div class="option-letter">B</div>
+        <div class="option-text"><code>&lt;!DOCTYPE html&gt;</code> — the document type declaration required by all HTML5 pages</div>
+      </div>
+      <div class="option" onclick="selectOption('m2q1', this, 'C')">
+        <div class="option-letter">C</div>
+        <div class="option-text"><code>&lt;meta charset="UTF-8"&gt;</code> — the character encoding declaration</div>
+      </div>
+      <div class="option" onclick="selectOption('m2q1', this, 'D')">
+        <div class="option-letter">D</div>
+        <div class="option-text"><code>&lt;version&gt;5&lt;/version&gt;</code> — the HTML version element</div>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkMC('m2q1', 'B')" id="m2q1-btn">Check Answer</button>
+    <div class="explanation" id="m2q1-exp">
+      <strong>✅ Correct Answer: B — &lt;!DOCTYPE html&gt;</strong>
+      Module 2's Foundational Structure slide showed that every valid HTML5 page must begin with <code>&lt;!DOCTYPE html&gt;</code> on the very first line. This declaration tells the browser which version of HTML the page uses. Without it, browsers may render the page in "quirks mode," causing unpredictable layout. Note: a <code>&lt;meta charset&gt;</code> tag is also good practice but goes inside <code>&lt;head&gt;</code>, not before the <code>&lt;html&gt;</code> tag.
+    </div>
+  </div>
+
+  <!-- M2-Q2: Code Snippet - Semantic HTML -->
+  <div class="question-card" data-topics="html">
+    <div class="card-header">
+      <div class="q-number">11</div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag tag-html">HTML</span>
+          <span class="tag tag-type">Code Snippet</span>
+        </div>
+        <div class="q-module">Module 2 — Semantic HTML</div>
+      </div>
+    </div>
+    <div class="q-text">A developer is converting a non-semantic page to use proper HTML5 elements. The original code uses generic <code>&lt;div&gt;</code> tags for everything. Which rewrite is the <strong>most semantically correct</strong> for the site's <em>top navigation</em> area?</div>
+    <div class="code-block">
+<pre><span class="cm">/* Original — non-semantic */</span>
+<span class="kw">&lt;div</span> <span class="prop">class</span>=<span class="str">"top-nav"</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;div</span> <span class="prop">class</span>=<span class="str">"link"</span><span class="kw">&gt;</span>Home<span class="kw">&lt;/div&gt;</span>
+  <span class="kw">&lt;div</span> <span class="prop">class</span>=<span class="str">"link"</span><span class="kw">&gt;</span>About<span class="kw">&lt;/div&gt;</span>
+<span class="kw">&lt;/div&gt;</span></pre>
+    </div>
+    <div class="options" id="m2q2-opts">
+      <div class="option" onclick="selectOption('m2q2', this, 'A')">
+        <div class="option-letter">A</div>
+        <div class="option-text"><code>&lt;section&gt;&lt;a&gt;Home&lt;/a&gt;&lt;a&gt;About&lt;/a&gt;&lt;/section&gt;</code></div>
+      </div>
+      <div class="option" onclick="selectOption('m2q2', this, 'B')">
+        <div class="option-letter">B</div>
+        <div class="option-text"><code>&lt;aside&gt;&lt;a&gt;Home&lt;/a&gt;&lt;a&gt;About&lt;/a&gt;&lt;/aside&gt;</code></div>
+      </div>
+      <div class="option" onclick="selectOption('m2q2', this, 'C')">
+        <div class="option-letter">C</div>
+        <div class="option-text"><code>&lt;nav&gt;&lt;a&gt;Home&lt;/a&gt;&lt;a&gt;About&lt;/a&gt;&lt;/nav&gt;</code></div>
+      </div>
+      <div class="option" onclick="selectOption('m2q2', this, 'D')">
+        <div class="option-letter">D</div>
+        <div class="option-text"><code>&lt;main&gt;&lt;a&gt;Home&lt;/a&gt;&lt;a&gt;About&lt;/a&gt;&lt;/main&gt;</code></div>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkMC('m2q2', 'C')" id="m2q2-btn">Check Answer</button>
+    <div class="explanation" id="m2q2-exp">
+      <strong>✅ Correct Answer: C — &lt;nav&gt;</strong>
+      Module 2's semantic HTML slide contrasted a non-semantic layout full of <code>&lt;div&gt;</code> tags with the correct semantic equivalent. The <code>&lt;nav&gt;</code> element is specifically designed for navigation links. Other options: <code>&lt;aside&gt;</code> is for tangential sidebar content; <code>&lt;section&gt;</code> is for logically grouped page content; <code>&lt;main&gt;</code> holds the dominant body content. Semantic HTML improves accessibility for screen readers and boosts SEO because search engines understand the page structure.
+    </div>
+  </div>
+
+  <!-- M2-Q3: True/False - Relative vs Absolute Paths -->
+  <div class="question-card" data-topics="html">
+    <div class="card-header">
+      <div class="q-number">12</div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag tag-html">HTML</span>
+          <span class="tag tag-type">True / False</span>
+        </div>
+        <div class="q-module">Module 2 — Webpage Linking</div>
+      </div>
+    </div>
+    <div class="q-text"><strong>True or False:</strong> The anchor tag <code style="background:#f1f5f9;padding:2px 6px;border-radius:4px;font-family:'DM Mono',monospace;font-size:0.9em;">&lt;a href="./about/team.html"&gt;Team&lt;/a&gt;</code> uses an <strong>absolute path</strong> to navigate to the team page.</div>
+    <div class="tf-options">
+      <button class="tf-btn" onclick="selectTF('m2q3', this, 'T')">True</button>
+      <button class="tf-btn" onclick="selectTF('m2q3', this, 'F')">False</button>
+    </div>
+    <button class="check-btn" onclick="checkTF('m2q3', 'F')" id="m2q3-btn">Check Answer</button>
+    <div class="explanation" id="m2q3-exp">
+      <strong>✅ Correct Answer: FALSE — it is a relative path</strong>
+      Module 2 defined two path types. An <em>absolute path</em> includes the full domain, e.g. <code>https://www.domain.com/about/team.html</code>. A <em>relative path</em> is expressed relative to the current file's location — the <code>./</code> prefix means "starting from the current directory." Relative paths are preferred for internal site links because they work regardless of the domain name and make sites easier to move between environments (e.g., from localhost to production).
+    </div>
+  </div>
+
+  <!-- SECTION: CSS Basics (Module 3) -->
+  <div class="section-divider">
+    <h2>CSS Fundamentals (Module 3)</h2>
+    <div class="line"></div>
+  </div>
+
+  <!-- M3-Q1: Code MCQ - CSS Specificity -->
+  <div class="question-card" data-topics="css">
+    <div class="card-header">
+      <div class="q-number">13</div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag tag-css">CSS</span>
+          <span class="tag tag-type">Code Snippet</span>
+        </div>
+        <div class="q-module">Module 3 — CSS Specificity</div>
+      </div>
+    </div>
+    <div class="q-text">Three CSS rules all target the same <code>&lt;p&gt;</code> element. What color will the paragraph text actually be?</div>
+    <div class="code-block">
+<pre><span class="cm">/* CSS — all three rules match this element */</span>
+<span class="sel">p</span>       { <span class="prop">color</span>: <span class="val">blue</span>; }    <span class="cm">/* element selector  → 0,0,0,1 */</span>
+<span class="sel">.intro</span>  { <span class="prop">color</span>: <span class="val">green</span>; }   <span class="cm">/* class selector    → 0,0,1,0 */</span>
+<span class="sel">#hero</span>   { <span class="prop">color</span>: <span class="val">orange</span>; }  <span class="cm">/* ID selector       → 0,1,0,0 */</span>
+
+<span class="cm">/* HTML */</span>
+<span class="kw">&lt;p</span> <span class="prop">id</span>=<span class="str">"hero"</span> <span class="prop">class</span>=<span class="str">"intro"</span><span class="kw">&gt;</span>What color am I?<span class="kw">&lt;/p&gt;</span></pre>
+    </div>
+    <div class="options" id="m3q1-opts">
+      <div class="option" onclick="selectOption('m3q1', this, 'A')">
+        <div class="option-letter">A</div>
+        <div class="option-text">Blue — the element selector <code>p</code> is listed first and applies first</div>
+      </div>
+      <div class="option" onclick="selectOption('m3q1', this, 'B')">
+        <div class="option-letter">B</div>
+        <div class="option-text">Green — the class <code>.intro</code> overrides the element selector</div>
+      </div>
+      <div class="option" onclick="selectOption('m3q1', this, 'C')">
+        <div class="option-letter">C</div>
+        <div class="option-text">Orange — the ID selector <code>#hero</code> has the highest specificity score</div>
+      </div>
+      <div class="option" onclick="selectOption('m3q1', this, 'D')">
+        <div class="option-letter">D</div>
+        <div class="option-text">A blend of all three — browsers mix conflicting colors</div>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkMC('m3q1', 'C')" id="m3q1-btn">Check Answer</button>
+    <div class="explanation" id="m3q1-exp">
+      <strong>✅ Correct Answer: C — Orange (ID selector wins)</strong>
+      Module 3 taught the CSS specificity priority order: <code>!important → Inline style → ID → Class → Element</code>. Specificity scores (in the format 0,a,b,c): an ID selector scores 0,1,0,0; a class selector scores 0,0,1,0; an element selector scores 0,0,0,1. So <code>#hero</code> has the highest specificity and its <code>color: orange</code> is applied. The module's table showed <code>#id218</code> scoring 0,1,0,0 — identical logic here.
+    </div>
+  </div>
+
+  <!-- M3-Q2: Multiple Choice - CSS Box Model -->
+  <div class="question-card" data-topics="css">
+    <div class="card-header">
+      <div class="q-number">14</div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag tag-css">CSS</span>
+          <span class="tag tag-type">Multiple Choice</span>
+        </div>
+        <div class="q-module">Module 3 — CSS Box Model</div>
+      </div>
+    </div>
+    <div class="q-text">In the CSS Box Model, what is the correct <strong>order of layers</strong> from the innermost to the outermost for any HTML element on screen?</div>
+    <div class="options" id="m3q2-opts">
+      <div class="option" onclick="selectOption('m3q2', this, 'A')">
+        <div class="option-letter">A</div>
+        <div class="option-text">Border → Padding → Content → Margin</div>
+      </div>
+      <div class="option" onclick="selectOption('m3q2', this, 'B')">
+        <div class="option-letter">B</div>
+        <div class="option-text">Content → Border → Padding → Margin</div>
+      </div>
+      <div class="option" onclick="selectOption('m3q2', this, 'C')">
+        <div class="option-letter">C</div>
+        <div class="option-text">Content → Padding → Border → Margin</div>
+      </div>
+      <div class="option" onclick="selectOption('m3q2', this, 'D')">
+        <div class="option-letter">D</div>
+        <div class="option-text">Margin → Content → Border → Padding</div>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkMC('m3q2', 'C')" id="m3q2-btn">Check Answer</button>
+    <div class="explanation" id="m3q2-exp">
+      <strong>✅ Correct Answer: C — Content → Padding → Border → Margin</strong>
+      Module 3's Box Model diagram illustrated exactly this four-layer structure. Starting from the center: <strong>Content</strong> (the actual text or image), surrounded by <strong>Padding</strong> (transparent space between content and border), then the <strong>Border</strong> (a visible line around the padding), and finally <strong>Margin</strong> (transparent space outside the border that separates the element from neighbors). A mnemonic: "Can Penguins Breed Meaningfully" — Content, Padding, Border, Margin.
+    </div>
+  </div>
+
+  <!-- M3-Q3: Fill in Blank - External CSS link tag -->
+  <div class="question-card" data-topics="css html">
+    <div class="card-header">
+      <div class="q-number">15</div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag tag-css">CSS</span>
+          <span class="tag tag-html">HTML</span>
+          <span class="tag tag-type">Fill in the Blank</span>
+        </div>
+        <div class="q-module">Module 3 — CSS Placement (External CSS)</div>
+      </div>
+    </div>
+    <div class="q-text">Complete the HTML tag that correctly links an external stylesheet named <code>styles.css</code> to an HTML page. Type only the missing <code>rel</code> attribute value:</div>
+    <div class="code-block">
+<pre><span class="kw">&lt;link</span> <span class="prop">rel</span>=<span class="str">"________"</span> <span class="prop">href</span>=<span class="str">"styles.css"</span><span class="kw">&gt;</span></pre>
+    </div>
+    <input type="text" class="fill-input" id="m3q3-input" placeholder="Type the rel value..." />
+    <br>
+    <button class="check-btn" onclick="checkFill('m3q3', 'stylesheet')" id="m3q3-btn">Check Answer</button>
+    <div class="explanation" id="m3q3-exp">
+      <strong>✅ Correct Answer: "stylesheet"</strong>
+      Module 3 showed that the recommended way to load CSS is with an external file linked using <code>&lt;link rel="stylesheet" href="styles.css"&gt;</code> inside the <code>&lt;head&gt;</code>. The <code>rel</code> ("relationship") attribute tells the browser what kind of resource is being linked. Using <code>"stylesheet"</code> signals the browser to interpret the file as CSS rules. External CSS is preferred because it separates content from presentation and allows one stylesheet to be reused across an entire site — making updates far more efficient.
+    </div>
+  </div>
+
+  <!-- SECTION: CSS Units, Cascade & Inheritance (Module 4) -->
+  <div class="section-divider">
+    <h2>CSS Units, Cascade &amp; Inheritance (Module 4)</h2>
+    <div class="line"></div>
+  </div>
+
+  <!-- M4-Q1: MCQ - Absolute vs Relative Units -->
+  <div class="question-card" data-topics="css">
+    <div class="card-header">
+      <div class="q-number">16</div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag tag-css">CSS</span>
+          <span class="tag tag-type">Multiple Choice</span>
+        </div>
+        <div class="q-module">Module 4 — CSS Units</div>
+      </div>
+    </div>
+    <div class="q-text">A developer wants the body text font size to <strong>scale automatically</strong> when a user adjusts their browser's default font size — a key accessibility requirement. Which CSS unit is <em>best suited</em> for this goal?</div>
+    <div class="options" id="m4q1-opts">
+      <div class="option" onclick="selectOption('m4q1', this, 'A')">
+        <div class="option-letter">A</div>
+        <div class="option-text"><code>px</code> — pixels give exact, consistent sizing and never change</div>
+      </div>
+      <div class="option" onclick="selectOption('m4q1', this, 'B')">
+        <div class="option-letter">B</div>
+        <div class="option-text"><code>rem</code> — relative to the root element's font size, it scales with user preferences</div>
+      </div>
+      <div class="option" onclick="selectOption('m4q1', this, 'C')">
+        <div class="option-letter">C</div>
+        <div class="option-text"><code>pt</code> — points are the web-standard typographic unit</div>
+      </div>
+      <div class="option" onclick="selectOption('m4q1', this, 'D')">
+        <div class="option-letter">D</div>
+        <div class="option-text"><code>cm</code> — centimeters scale to the physical screen dimensions</div>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkMC('m4q1', 'B')" id="m4q1-btn">Check Answer</button>
+    <div class="explanation" id="m4q1-exp">
+      <strong>✅ Correct Answer: B — rem</strong>
+      Module 4 explained that <code>px</code> is an <em>absolute</em> unit — it stays fixed regardless of user settings, making it inaccessible for users who need larger text. <code>rem</code> (root em) is a <em>relative</em> unit: it scales based on the <code>&lt;html&gt;</code> root element's font size. If a user increases their browser default from 16px to 20px, all <code>rem</code>-based values scale proportionally. The module highlighted relative units as "the backbone of responsive design" — especially for accessible typography. <code>pt</code> and <code>cm</code> are absolute units better suited for print media.
+    </div>
+  </div>
+
+  <!-- M4-Q2: True/False - CSS Inheritance -->
+  <div class="question-card" data-topics="css">
+    <div class="card-header">
+      <div class="q-number">17</div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag tag-css">CSS</span>
+          <span class="tag tag-type">True / False</span>
+        </div>
+        <div class="q-module">Module 4 — CSS Inheritance</div>
+      </div>
+    </div>
+    <div class="q-text"><strong>True or False:</strong> In CSS, <code style="background:#f1f5f9;padding:2px 6px;border-radius:4px;font-family:'DM Mono',monospace;font-size:0.9em;">margin</code> and <code style="background:#f1f5f9;padding:2px 6px;border-radius:4px;font-family:'DM Mono',monospace;font-size:0.9em;">padding</code> are <strong>inherited</strong> properties — child elements automatically receive the same margin and padding values as their parent element.</div>
+    <div class="tf-options">
+      <button class="tf-btn" onclick="selectTF('m4q2', this, 'T')">True</button>
+      <button class="tf-btn" onclick="selectTF('m4q2', this, 'F')">False</button>
+    </div>
+    <button class="check-btn" onclick="checkTF('m4q2', 'F')" id="m4q2-btn">Check Answer</button>
+    <div class="explanation" id="m4q2-exp">
+      <strong>✅ Correct Answer: FALSE</strong>
+      Module 4 categorized CSS properties into two types. <em>Inherited properties</em> — such as <code>color</code>, <code>font-family</code>, <code>font-size</code>, and <code>text-align</code> — automatically flow down to child elements. <em>Non-inherited properties</em> — including <code>margin</code>, <code>padding</code>, <code>border</code>, <code>width</code>, <code>background</code>, <code>display</code>, and layout-related properties — do <strong>not</strong> automatically apply to children. The module's handy rule of thumb: "If it affects text or readability, it probably inherits. Typical box-model or layout properties do not."
+    </div>
+  </div>
+
+  <!-- M4-Q3: Code MCQ - Cascading / Source Order -->
+  <div class="question-card" data-topics="css">
+    <div class="card-header">
+      <div class="q-number">18</div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag tag-css">CSS</span>
+          <span class="tag tag-type">Code Snippet</span>
+        </div>
+        <div class="q-module">Module 4 — Cascading in CSS (Source Order)</div>
+      </div>
+    </div>
+    <div class="q-text">Two rules in the same external stylesheet both target <code>&lt;h2&gt;</code> with identical specificity. What color will the heading render, and why?</div>
+    <div class="code-block">
+<pre><span class="cm">/* styles.css */</span>
+<span class="sel">h2</span> {
+  <span class="prop">color</span>: <span class="val">teal</span>;
+  <span class="prop">font-size</span>: <span class="val">1.5rem</span>;
+}
+
+<span class="sel">h2</span> {
+  <span class="prop">color</span>: <span class="val">crimson</span>;
+  <span class="cm">/* font-size is not redeclared here */</span>
+}</pre>
+    </div>
+    <div class="options" id="m4q3-opts">
+      <div class="option" onclick="selectOption('m4q3', this, 'A')">
+        <div class="option-letter">A</div>
+        <div class="option-text">Teal — the first rule is declared first, so it takes priority</div>
+      </div>
+      <div class="option" onclick="selectOption('m4q3', this, 'B')">
+        <div class="option-letter">B</div>
+        <div class="option-text">Crimson — when specificity is equal, the <em>later</em> rule in source order wins</div>
+      </div>
+      <div class="option" onclick="selectOption('m4q3', this, 'C')">
+        <div class="option-letter">C</div>
+        <div class="option-text">A blend of teal and crimson — the browser mixes conflicting values</div>
+      </div>
+      <div class="option" onclick="selectOption('m4q3', this, 'D')">
+        <div class="option-letter">D</div>
+        <div class="option-text">Neither — duplicate selectors cause a CSS parse error and both are ignored</div>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkMC('m4q3', 'B')" id="m4q3-btn">Check Answer</button>
+    <div class="explanation" id="m4q3-exp">
+      <strong>✅ Correct Answer: B — Crimson (later rule wins via source order)</strong>
+      Module 4 defined the Cascade priority as: <strong>Importance → Specificity → Source Order</strong>. When two rules have identical specificity (both are plain element selectors, scoring 0,0,0,1), the tiebreaker is <em>source order</em> — whichever rule appears <em>later</em> in the stylesheet wins. The module's example stated: "The paragraph will be purple" because the purple rule came after the blue one — same logic applies here. Note also that <code>font-size: 1.5rem</code> still applies because the second rule doesn't override it — only the conflicting <code>color</code> property is resolved by source order.
+    </div>
+  </div>
+
+  <!-- MODULE 5+ CSS SECTION (original content follows) -->
+  <!-- SECTION: CSS -->
+  <div class="section-divider">
+    <h2>CSS Layout &amp; Responsive Design (Module 5)</h2>
+    <div class="line"></div>
+  </div>
+
+  <!-- Q1: Multiple Choice - CSS -->
+  <div class="question-card" data-topics="css">
+    <div class="card-header">
+      <div class="q-number">19</div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag tag-css">CSS</span>
+          <span class="tag tag-type">Multiple Choice</span>
+        </div>
+        <div class="q-module">Module 5 — Structural CSS</div>
+      </div>
+    </div>
+    <div class="q-text">A developer wants to create a webpage layout with a <strong>header, navigation, a three-column content section, and a footer</strong>. Which CSS layout system is the <em>best</em> choice for this complex two-dimensional structure?</div>
+    <div class="options" id="q1-opts">
+      <div class="option" onclick="selectOption('q1', this, 'A')">
+        <div class="option-letter">A</div>
+        <div class="option-text">CSS Float — because floats allow elements to sit side by side</div>
+      </div>
+      <div class="option" onclick="selectOption('q1', this, 'B')">
+        <div class="option-letter">B</div>
+        <div class="option-text">CSS Flexbox — because it handles one-dimensional layouts with rows OR columns</div>
+      </div>
+      <div class="option" onclick="selectOption('q1', this, 'C')">
+        <div class="option-letter">C</div>
+        <div class="option-text">CSS Grid — because it handles two-dimensional layouts with rows AND columns simultaneously</div>
+      </div>
+      <div class="option" onclick="selectOption('q1', this, 'D')">
+        <div class="option-letter">D</div>
+        <div class="option-text">Inline styles — because they give the most control over individual elements</div>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkMC('q1', 'C')" id="q1-btn">Check Answer</button>
+    <div class="explanation" id="q1-exp">
+      <strong>✅ Correct Answer: C — CSS Grid</strong>
+      CSS Grid is designed for two-dimensional layout control — it manages both rows AND columns at the same time. The key distinction from the module: <em>"CSS Flexbox is used for a one-dimensional layout (rows OR columns), while CSS Grid is used for a two-dimensional layout (rows AND columns)."</em> For a full-page layout with header, sidebar, content area, and footer, Grid is the ideal tool.
+    </div>
+  </div>
+
+  <!-- Q2: True/False - CSS -->
+  <div class="question-card" data-topics="css">
+    <div class="card-header">
+      <div class="q-number">20</div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag tag-css">CSS</span>
+          <span class="tag tag-type">True / False</span>
+        </div>
+        <div class="q-module">Module 5 — Responsive Design</div>
+      </div>
+    </div>
+    <div class="q-text">
+      <strong>True or False:</strong> A media query using <code style="background:#f1f5f9;padding:2px 6px;border-radius:4px;font-family:'DM Mono',monospace;font-size:0.9em;">@media (orientation: landscape)</code> will apply its styles only when the device screen is taller than it is wide.
+    </div>
+    <div class="tf-options">
+      <button class="tf-btn" onclick="selectTF('q2', this, 'T')">True</button>
+      <button class="tf-btn" onclick="selectTF('q2', this, 'F')">False</button>
+    </div>
+    <button class="check-btn" onclick="checkTF('q2', 'F')" id="q2-btn">Check Answer</button>
+    <div class="explanation" id="q2-exp">
+      <strong>✅ Correct Answer: FALSE</strong>
+      <code>orientation: landscape</code> applies when the screen is <em>wider</em> than it is tall. The module's example showed that <code>@media (orientation: portrait)</code> applies when the device is held upright (taller than wide), while <code>@media (orientation: landscape)</code> applies in the rotated horizontal orientation.
+    </div>
+  </div>
+
+  <!-- Q3: Fill in Blank - CSS -->
+  <div class="question-card" data-topics="css">
+    <div class="card-header">
+      <div class="q-number">21</div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag tag-css">CSS</span>
+          <span class="tag tag-type">Fill in the Blank</span>
+        </div>
+        <div class="q-module">Module 5 — CSS Float</div>
+      </div>
+    </div>
+    <div class="q-text">Examine the code below. The three <code style="background:#f1f5f9;padding:2px 6px;border-radius:4px;font-family:'DM Mono',monospace;font-size:0.9em;">&lt;div&gt;</code> elements will appear <strong>side by side horizontally</strong>. Type the CSS property and value that causes this behavior:</div>
+    <div class="code-block">
+<pre><span class="sel">div</span> {
+  <span class="prop">float</span>: <span class="val">________</span>;
+  <span class="prop">padding</span>: <span class="val">15px</span>;
+}
+<span class="sel">.div1</span> { <span class="prop">background</span>: <span class="val">red</span>; }
+<span class="sel">.div2</span> { <span class="prop">background</span>: <span class="val">yellow</span>; }
+<span class="sel">.div3</span> { <span class="prop">background</span>: <span class="val">green</span>; }</pre>
+    </div>
+    <input type="text" class="fill-input" id="q3-input" placeholder="Type the missing value..." />
+    <br>
+    <button class="check-btn" onclick="checkFill('q3', 'left')" id="q3-btn">Check Answer</button>
+    <div class="explanation" id="q3-exp">
+      <strong>✅ Correct Answer: "left"</strong>
+      Setting <code>float: left</code> causes each div to float to the left of the previous one, placing all three elements side by side in a row. This is exactly the "Float Next To Each Other" example from Module 5 — when all divs share <code>float: left</code>, they stack horizontally from left to right.
+    </div>
+  </div>
+
+  <!-- SECTION: JavaScript -->
+  <div class="section-divider">
+    <h2>JavaScript</h2>
+    <div class="line"></div>
+  </div>
+
+  <!-- Q4: Multiple Choice - JS Output -->
+  <div class="question-card" data-topics="js">
+    <div class="card-header">
+      <div class="q-number">22</div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag tag-js">JavaScript</span>
+          <span class="tag tag-type">Multiple Choice</span>
+        </div>
+        <div class="q-module">Module 6 — JavaScript Output Methods</div>
+      </div>
+    </div>
+    <div class="q-text">A developer calls <code style="background:#f1f5f9;padding:2px 6px;border-radius:4px;font-family:'DM Mono',monospace;font-size:0.9em;">document.write()</code> <strong>after</strong> the HTML page has finished loading (e.g., inside a button's onclick handler). What happens?</div>
+    <div class="options" id="q4-opts">
+      <div class="option" onclick="selectOption('q4', this, 'A')">
+        <div class="option-letter">A</div>
+        <div class="option-text">The content is appended at the bottom of the page without affecting existing content</div>
+      </div>
+      <div class="option" onclick="selectOption('q4', this, 'B')">
+        <div class="option-letter">B</div>
+        <div class="option-text">The content is inserted at the cursor's location in the DOM</div>
+      </div>
+      <div class="option" onclick="selectOption('q4', this, 'C')">
+        <div class="option-letter">C</div>
+        <div class="option-text">It overwrites the entire existing HTML document with the new content</div>
+      </div>
+      <div class="option" onclick="selectOption('q4', this, 'D')">
+        <div class="option-letter">D</div>
+        <div class="option-text">A JavaScript error is thrown and nothing happens</div>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkMC('q4', 'C')" id="q4-btn">Check Answer</button>
+    <div class="explanation" id="q4-exp">
+      <strong>✅ Correct Answer: C</strong>
+      The module explicitly warned: <em>"Never call document.write after the document has finished loading. It will overwrite the whole document."</em> This is a critical gotcha — unlike <code>innerHTML</code>, calling <code>document.write()</code> post-load destroys all existing page content.
+    </div>
+  </div>
+
+  <!-- Q5: Code-based MCQ - JS Control Flow -->
+  <div class="question-card" data-topics="js">
+    <div class="card-header">
+      <div class="q-number">23</div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag tag-js">JavaScript</span>
+          <span class="tag tag-type">Code Snippet</span>
+        </div>
+        <div class="q-module">Module 6 — Control Flow (Loops)</div>
+      </div>
+    </div>
+    <div class="q-text">What does the <code style="background:#f1f5f9;padding:2px 5px;border-radius:4px;font-family:'DM Mono',monospace;font-size:0.9em;">output</code> variable contain after this loop runs?</div>
+    <div class="code-block">
+<pre><span class="kw">let</span> output = <span class="str">""</span>;
+<span class="kw">for</span> (<span class="kw">let</span> i = <span class="val">10</span>; i &gt;= <span class="val">1</span>; i--) {
+  output += i + <span class="str">"&lt;br&gt;"</span>;
+}
+document.<span class="fn">getElementById</span>(<span class="str">"result"</span>).innerHTML = output;</pre>
+    </div>
+    <div class="options" id="q5-opts">
+      <div class="option" onclick="selectOption('q5', this, 'A')">
+        <div class="option-letter">A</div>
+        <div class="option-text">Numbers 1 through 10 counting upward</div>
+      </div>
+      <div class="option" onclick="selectOption('q5', this, 'B')">
+        <div class="option-letter">B</div>
+        <div class="option-text">Numbers 10 through 1 counting downward (a countdown)</div>
+      </div>
+      <div class="option" onclick="selectOption('q5', this, 'C')">
+        <div class="option-letter">C</div>
+        <div class="option-text">An infinite loop — the loop condition never becomes false</div>
+      </div>
+      <div class="option" onclick="selectOption('q5', this, 'D')">
+        <div class="option-letter">D</div>
+        <div class="option-text">Only the number 10, because the loop runs once</div>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkMC('q5', 'B')" id="q5-btn">Check Answer</button>
+    <div class="explanation" id="q5-exp">
+      <strong>✅ Correct Answer: B</strong>
+      The loop starts at <code>i = 10</code>, runs while <code>i >= 1</code>, and decrements (<code>i--</code>) each iteration. This is exactly the "Countdown from 10" example from Module 6. The output string builds up: "10&lt;br&gt;9&lt;br&gt;8..." down to "1&lt;br&gt;", displaying each number on a new line in the HTML element.
+    </div>
+  </div>
+
+  <!-- Q6: True/False - External JS -->
+  <div class="question-card" data-topics="js">
+    <div class="card-header">
+      <div class="q-number">24</div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag tag-js">JavaScript</span>
+          <span class="tag tag-type">True / False</span>
+        </div>
+        <div class="q-module">Module 6 — External JavaScript</div>
+      </div>
+    </div>
+    <div class="q-text"><strong>True or False:</strong> One major advantage of external JavaScript files is that they can be <strong>cached by the browser</strong>, which speeds up page loads for returning visitors.</div>
+    <div class="tf-options">
+      <button class="tf-btn" onclick="selectTF('q6', this, 'T')">True</button>
+      <button class="tf-btn" onclick="selectTF('q6', this, 'F')">False</button>
+    </div>
+    <button class="check-btn" onclick="checkTF('q6', 'T')" id="q6-btn">Check Answer</button>
+    <div class="explanation" id="q6-exp">
+      <strong>✅ Correct Answer: TRUE</strong>
+      Module 6 listed three advantages of external JavaScript: (1) it separates HTML and code, (2) it makes HTML and JavaScript easier to read and maintain, and (3) <em>"Cached JavaScript files can speed up page loads."</em> When a browser caches an external .js file, it doesn't need to re-download it on subsequent visits.
+    </div>
+  </div>
+
+  <!-- SECTION: Event Delegation -->
+  <div class="section-divider">
+    <h2>Event Delegation & HTTP</h2>
+    <div class="line"></div>
+  </div>
+
+  <!-- Q7: Code MCQ - Event Delegation -->
+  <div class="question-card" data-topics="js">
+    <div class="card-header">
+      <div class="q-number">25</div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag tag-js">JavaScript</span>
+          <span class="tag tag-type">Code Snippet</span>
+        </div>
+        <div class="q-module">Module 7 — Event Delegation</div>
+      </div>
+    </div>
+    <div class="q-text">In the code below, which element has the <strong>event listener actually attached</strong> to it?</div>
+    <div class="code-block">
+<pre><span class="kw">var</span> parentElement = document.<span class="fn">querySelector</span>(<span class="str">'#myList'</span>);
+
+<span class="kw">function</span> <span class="fn">callbackFunction</span>(event) {
+  <span class="kw">var</span> triggeringElement = event.target;
+  <span class="kw">if</span> (triggeringElement.<span class="fn">tagName</span>.<span class="fn">toLowerCase</span>() === <span class="str">'li'</span>) {
+    <span class="fn">alert</span>(<span class="str">'You clicked on '</span> + triggeringElement.textContent);
+  }
+}
+
+parentElement.<span class="fn">addEventListener</span>(<span class="str">'click'</span>, callbackFunction);</pre>
+    </div>
+    <div class="options" id="q7-opts">
+      <div class="option" onclick="selectOption('q7', this, 'A')">
+        <div class="option-letter">A</div>
+        <div class="option-text">Each individual <code>&lt;li&gt;</code> element in the list</div>
+      </div>
+      <div class="option" onclick="selectOption('q7', this, 'B')">
+        <div class="option-letter">B</div>
+        <div class="option-text">The <code>&lt;ul&gt;</code> element with id="myList" (the parent)</div>
+      </div>
+      <div class="option" onclick="selectOption('q7', this, 'C')">
+        <div class="option-letter">C</div>
+        <div class="option-text">The <code>document.body</code> element</div>
+      </div>
+      <div class="option" onclick="selectOption('q7', this, 'D')">
+        <div class="option-letter">D</div>
+        <div class="option-text">All elements on the page simultaneously</div>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkMC('q7', 'B')" id="q7-btn">Check Answer</button>
+    <div class="explanation" id="q7-exp">
+      <strong>✅ Correct Answer: B — The parent &lt;ul&gt; element</strong>
+      This is the <em>core concept</em> of event delegation. The listener is attached once to the <code>#myList</code> <code>&lt;ul&gt;</code> parent. When a user clicks an <code>&lt;li&gt;</code>, the event <strong>bubbles up</strong> to the parent. The code then uses <code>event.target</code> to identify which specific element was clicked. The module notes: <em>"The listener is attached to the parent &lt;ul&gt;, not each &lt;li&gt;. Because of Event Delegation, clicks on child elements bubble up to the parent."</em>
+    </div>
+  </div>
+
+  <!-- Q8: Matching - HTTP Status Codes -->
+  <div class="question-card" data-topics="server">
+    <div class="card-header">
+      <div class="q-number">26</div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag tag-server">Server-side</span>
+          <span class="tag tag-type">Matching</span>
+        </div>
+        <div class="q-module">Module 7 — HTTP Protocol</div>
+      </div>
+    </div>
+    <div class="q-text">Match each HTTP status code to its correct meaning:</div>
+    <div class="match-container">
+      <div class="match-col">
+        <h4>Status Code</h4>
+        <div class="match-item">200</div>
+        <div class="match-item">404</div>
+        <div class="match-item">401</div>
+        <div class="match-item">500</div>
+      </div>
+      <div class="match-col">
+        <h4>Select Meaning</h4>
+        <select class="match-select" id="q8-1">
+          <option value="">— Select —</option>
+          <option value="ok">OK (Success)</option>
+          <option value="notfound">Not Found</option>
+          <option value="unauthorized">Unauthorized</option>
+          <option value="servererror">Internal Server Error</option>
+          <option value="conflict">Conflict</option>
+        </select>
+        <select class="match-select" id="q8-2">
+          <option value="">— Select —</option>
+          <option value="ok">OK (Success)</option>
+          <option value="notfound">Not Found</option>
+          <option value="unauthorized">Unauthorized</option>
+          <option value="servererror">Internal Server Error</option>
+          <option value="conflict">Conflict</option>
+        </select>
+        <select class="match-select" id="q8-3">
+          <option value="">— Select —</option>
+          <option value="ok">OK (Success)</option>
+          <option value="notfound">Not Found</option>
+          <option value="unauthorized">Unauthorized</option>
+          <option value="servererror">Internal Server Error</option>
+          <option value="conflict">Conflict</option>
+        </select>
+        <select class="match-select" id="q8-4">
+          <option value="">— Select —</option>
+          <option value="ok">OK (Success)</option>
+          <option value="notfound">Not Found</option>
+          <option value="unauthorized">Unauthorized</option>
+          <option value="servererror">Internal Server Error</option>
+          <option value="conflict">Conflict</option>
+        </select>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkMatch('q8')" id="q8-btn">Check Answer</button>
+    <div class="explanation" id="q8-exp">
+      <strong>✅ Correct Answers: 200=OK, 404=Not Found, 401=Unauthorized, 500=Internal Server Error</strong>
+      From Module 7's HTTP Protocol section: Level 200 codes are success responses (200: OK). Level 400 codes are client errors (401: Unauthorized, 404: Not Found). Level 500 codes are server errors (500: Internal Server Error). Understanding these status codes is essential for debugging server-client communication.
+    </div>
+  </div>
+
+  <!-- SECTION: HTML Forms & Cybersecurity -->
+  <div class="section-divider">
+    <h2>HTML Forms & Cybersecurity</h2>
+    <div class="line"></div>
+  </div>
+
+  <!-- Q9: Multiple Choice - HTML Forms -->
+  <div class="question-card" data-topics="html">
+    <div class="card-header">
+      <div class="q-number">27</div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag tag-html">HTML</span>
+          <span class="tag tag-type">Multiple Choice</span>
+        </div>
+        <div class="q-module">Module 8 — HTML Forms</div>
+      </div>
+    </div>
+    <div class="q-text">A form has a set of options where the user should be able to <strong>select multiple items</strong> from a list (e.g., choosing several toppings on a pizza order). Which HTML form element is most appropriate?</div>
+    <div class="options" id="q9-opts">
+      <div class="option" onclick="selectOption('q9', this, 'A')">
+        <div class="option-letter">A</div>
+        <div class="option-text">Radio buttons — because they allow selecting one option from several</div>
+      </div>
+      <div class="option" onclick="selectOption('q9', this, 'B')">
+        <div class="option-letter">B</div>
+        <div class="option-text">Checkboxes — because they enable multiple selections from many options</div>
+      </div>
+      <div class="option" onclick="selectOption('q9', this, 'C')">
+        <div class="option-letter">C</div>
+        <div class="option-text">Text area — because it allows multiline text entry</div>
+      </div>
+      <div class="option" onclick="selectOption('q9', this, 'D')">
+        <div class="option-letter">D</div>
+        <div class="option-text">Text field — because it captures any kind of user input</div>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkMC('q9', 'B')" id="q9-btn">Check Answer</button>
+    <div class="explanation" id="q9-exp">
+      <strong>✅ Correct Answer: B — Checkboxes</strong>
+      Module 8 defined each form element clearly: <em>"Radio buttons help to select one out of several arrays of options"</em> (single choice), while <em>"Checkboxes enhance multiple selection of options out of many."</em> For scenarios requiring multiple simultaneous selections (like toppings), checkboxes are the correct element.
+    </div>
+  </div>
+
+  <!-- Q10: Multiple Choice - XSS -->
+  <div class="question-card" data-topics="cyber">
+    <div class="card-header">
+      <div class="q-number">28</div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag tag-cyber">Cybersecurity</span>
+          <span class="tag tag-type">Multiple Choice</span>
+        </div>
+        <div class="q-module">Module 8 — XSS Attacks</div>
+      </div>
+    </div>
+    <div class="q-text">In the context of web security, what does <strong>XSS</strong> stand for, and what is the primary goal of this type of attack?</div>
+    <div class="options" id="q10-opts">
+      <div class="option" onclick="selectOption('q10', this, 'A')">
+        <div class="option-letter">A</div>
+        <div class="option-text">Extreme Server Scripting — overwhelming a server with requests to take it offline</div>
+      </div>
+      <div class="option" onclick="selectOption('q10', this, 'B')">
+        <div class="option-letter">B</div>
+        <div class="option-text">Cross-Site Scripting — injecting malicious scripts into web pages viewed by other users</div>
+      </div>
+      <div class="option" onclick="selectOption('q10', this, 'C')">
+        <div class="option-letter">C</div>
+        <div class="option-text">Cross-Site Switching — redirecting users from one website to another without consent</div>
+      </div>
+      <div class="option" onclick="selectOption('q10', this, 'D')">
+        <div class="option-letter">D</div>
+        <div class="option-text">eXternal Style Sheets — stealing CSS files from another website</div>
+      </div>
+    </div>
+    <button class="check-btn" onclick="checkMC('q10', 'B')" id="q10-btn">Check Answer</button>
+    <div class="explanation" id="q10-exp">
+      <strong>✅ Correct Answer: B — Cross-Site Scripting</strong>
+      XSS (Cross-Site Scripting) is a security vulnerability covered in Module 8. Attackers inject malicious client-side scripts into web pages that are then served to other users. This can result in stolen session cookies, redirects to malicious sites, or unauthorized actions performed on behalf of the victim. Proper input validation and output encoding are key countermeasures.
+    </div>
+  </div>
+
+  <!-- Q11: True/False - HTTPS -->
+  <div class="question-card" data-topics="cyber server">
+    <div class="card-header">
+      <div class="q-number">29</div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag tag-cyber">Cybersecurity</span>
+          <span class="tag tag-server">Server-side</span>
+          <span class="tag tag-type">True / False</span>
+        </div>
+        <div class="q-module">Module 8 — Cybersecurity / HTTP vs HTTPS</div>
+      </div>
+    </div>
+    <div class="q-text"><strong>True or False:</strong> HTTPS (HyperText Transfer Protocol Secure) is especially critical when users transmit sensitive data such as login credentials or financial information, because it encrypts the data during transfer.</div>
+    <div class="tf-options">
+      <button class="tf-btn" onclick="selectTF('q11', this, 'T')">True</button>
+      <button class="tf-btn" onclick="selectTF('q11', this, 'F')">False</button>
+    </div>
+    <button class="check-btn" onclick="checkTF('q11', 'T')" id="q11-btn">Check Answer</button>
+    <div class="explanation" id="q11-exp">
+      <strong>✅ Correct Answer: TRUE</strong>
+      Module 8 defined HTTPS as: <em>"the secure version of HTTP... HTTPS is encrypted in order to increase security of data transfer. This is particularly important when users transmit sensitive data, such as by logging into a bank account, email service, or health insurance provider."</em> HTTPS uses TLS/SSL encryption to protect data in transit.
+    </div>
+  </div>
+
+  <!-- Q12: Fill in Blank - SQL Injection -->
+  <div class="question-card" data-topics="cyber server">
+    <div class="card-header">
+      <div class="q-number">30</div>
+      <div class="card-meta">
+        <div class="card-tags">
+          <span class="tag tag-cyber">Cybersecurity</span>
+          <span class="tag tag-type">Fill in the Blank</span>
+        </div>
+        <div class="q-module">Module 8 — SQLi Attacks</div>
+      </div>
+    </div>
+    <div class="q-text">An attacker injects malicious SQL code into an input field to manipulate a web application's database. This attack type is known as <strong>SQL</strong> __________ (abbreviated SQLi).</div>
+    <div class="code-block">
+<pre><span class="cm">-- Example of a vulnerable query (DO NOT use in production):</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> users
+<span class="kw">WHERE</span> username = <span class="str">'admin'</span> <span class="kw">OR</span> <span class="str">'1'</span>=<span class="str">'1'</span>; <span class="cm">-- ← injected!</span></pre>
+    </div>
+    <input type="text" class="fill-input" id="q12-input" placeholder="Type the missing word..." />
+    <br>
+    <button class="check-btn" onclick="checkFill('q12', 'injection')" id="q12-btn">Check Answer</button>
+    <div class="explanation" id="q12-exp">
+      <strong>✅ Correct Answer: "Injection"</strong>
+      SQL Injection (SQLi) is an attack where malicious SQL statements are inserted into input fields. The example above uses <code>OR '1'='1'</code> which always evaluates to true, potentially granting access to all records. Module 8 covered SQLi as a key web security threat alongside XSS. Countermeasures include parameterized queries and server-side input validation.
+    </div>
+  </div>
+
+</main>
+
+<script>
+  let answered = 0;
+  let correct = 0;
+  const answeredQuestions = {};
+
+  function updateScore() {
+    const total = Object.keys(answeredQuestions).length;
+    const corr = Object.values(answeredQuestions).filter(Boolean).length;
+    document.getElementById('score-display').textContent = corr + ' / ' + total;
+    document.getElementById('live-score').textContent = 'Score: ' + corr + ' / ' + total;
+  }
+
+  /* ── Multiple Choice ── */
+  function selectOption(qid, el, letter) {
+    if (answeredQuestions[qid] !== undefined) return;
+    const opts = document.getElementById(qid + '-opts').querySelectorAll('.option');
+    opts.forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    el.dataset.selected = letter;
+  }
+
+  function checkMC(qid, correctLetter) {
+    const opts = document.getElementById(qid + '-opts').querySelectorAll('.option');
+    let selected = null;
+    opts.forEach(o => { if (o.classList.contains('selected')) selected = o; });
+    if (!selected) { alert('Please select an answer first!'); return; }
+    if (answeredQuestions[qid] !== undefined) return;
+
+    const letters = ['A','B','C','D'];
+    opts.forEach((o, i) => {
+      if (letters[i] === correctLetter) o.classList.add('correct');
+      else if (o.classList.contains('selected')) o.classList.add('incorrect');
+    });
+
+    const isCorrect = selected.dataset.selected === correctLetter;
+    answeredQuestions[qid] = isCorrect;
+    document.getElementById(qid + '-btn').disabled = true;
+    document.getElementById(qid + '-exp').classList.add('show');
+    updateScore();
+  }
+
+  /* ── True/False ── */
+  function selectTF(qid, btn, val) {
+    if (answeredQuestions[qid] !== undefined) return;
+    const container = btn.closest('.tf-options');
+    container.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    btn.dataset.val = val;
+    container.dataset.selected = val;
+  }
+
+  function checkTF(qid, correctVal) {
+    const container = document.querySelector('#' + qid + '-btn').previousElementSibling;
+    const selected = container.dataset.selected;
+    if (!selected) { alert('Please select True or False!'); return; }
+    if (answeredQuestions[qid] !== undefined) return;
+
+    container.querySelectorAll('.tf-btn').forEach(btn => {
+      if (btn.textContent[0] === correctVal) btn.classList.add('correct');
+      else if (btn.classList.contains('selected')) btn.classList.add('incorrect');
+      btn.classList.remove('selected');
+    });
+
+    answeredQuestions[qid] = selected === correctVal;
+    document.getElementById(qid + '-btn').disabled = true;
+    document.getElementById(qid + '-exp').classList.add('show');
+    updateScore();
+  }
+
+  /* ── Fill in Blank ── */
+  function checkFill(qid, correctVal) {
+    const input = document.getElementById(qid + '-input');
+    if (!input.value.trim()) { alert('Please type an answer!'); return; }
+    if (answeredQuestions[qid] !== undefined) return;
+
+    const isCorrect = input.value.trim().toLowerCase() === correctVal.toLowerCase();
+    input.classList.add(isCorrect ? 'correct-ans' : 'wrong-ans');
+    if (!isCorrect) {
+      input.value = '✗ Incorrect — see explanation below';
+    }
+    input.disabled = true;
+    answeredQuestions[qid] = isCorrect;
+    document.getElementById(qid + '-btn').disabled = true;
+    document.getElementById(qid + '-exp').classList.add('show');
+    updateScore();
+  }
+
+  /* ── Matching ── */
+  const matchAnswers = {
+    'q8': { '1': 'ok', '2': 'notfound', '3': 'unauthorized', '4': 'servererror' }
+  };
+
+  function checkMatch(qid) {
+    if (answeredQuestions[qid] !== undefined) return;
+    const ans = matchAnswers[qid];
+    let allFilled = true;
+    let allCorrect = true;
+    for (let i = 1; i <= 4; i++) {
+      const sel = document.getElementById(qid + '-' + i);
+      if (!sel.value) { allFilled = false; break; }
+      const isCorrect = sel.value === ans[String(i)];
+      sel.classList.add(isCorrect ? 'correct-ans' : 'wrong-ans');
+      sel.disabled = true;
+      if (!isCorrect) allCorrect = false;
+    }
+    if (!allFilled) { alert('Please match all items!'); return; }
+    answeredQuestions[qid] = allCorrect;
+    document.getElementById(qid + '-btn').disabled = true;
+    document.getElementById(qid + '-exp').classList.add('show');
+    updateScore();
+  }
+
+  /* ── Filter ── */
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('.question-card').forEach(card => {
+        if (filter === 'all') {
+          card.classList.remove('hidden');
+        } else {
+          const topics = (card.dataset.topics || '').split(' ');
+          card.classList.toggle('hidden', !topics.includes(filter));
+        }
+      });
+    });
+  });
+
+  /* ── Reset ── */
+  function resetAll() {
+    if (!confirm('Reset all answers?')) return;
+    location.reload();
+  }
+</script>
+
+</body>
+</html>
